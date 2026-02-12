@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile UI Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        .viewport-size {
+            background: #f0f0f0;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+        .pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mobile UI Responsiveness Test</h1>
+    
+    <div class="viewport-size" id="viewport-size">
+        Current viewport: Loading...
+    </div>
+
+    <div class="test-section">
+        <h2>Responsive Breakpoints</h2>
+        <div id="breakpoint-test" class="test-result info">
+            Testing viewport size...
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Touch Detection</h2>
+        <div id="touch-test" class="test-result info">
+            Testing touch capabilities...
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>Mobile Features Check</h2>
+        <div id="mobile-features" class="test-result info">
+            Testing mobile features...
+        </div>
+    </div>
+
+    <script>
+        function updateViewportSize() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            document.getElementById('viewport-size').textContent = `Current viewport: ${width}x${height}px`;
+            
+            // Test breakpoints
+            const breakpointTest = document.getElementById('breakpoint-test');
+            if (width <= 480) {
+                breakpointTest.textContent = '✅ Mobile breakpoint active (≤480px) - Mobile UI should be enabled';
+                breakpointTest.className = 'test-result pass';
+            } else if (width <= 767) {
+                breakpointTest.textContent = '✅ Tablet breakpoint active (481px-767px) - Tablet UI should be enabled';
+                breakpointTest.className = 'test-result pass';
+            } else {
+                breakpointTest.textContent = '✅ Desktop breakpoint active (≥768px) - Desktop UI should be enabled';
+                breakpointTest.className = 'test-result pass';
+            }
+        }
+
+        function testTouch() {
+            const touchTest = document.getElementById('touch-test');
+            if ('ontouchstart' in window) {
+                touchTest.textContent = '✅ Touch detected - Touch events enabled';
+                touchTest.className = 'test-result pass';
+            } else {
+                touchTest.textContent = 'ℹ️ No touch detected - Mouse events only';
+                touchTest.className = 'test-result info';
+            }
+        }
+
+        function testMobileFeatures() {
+            const mobileFeatures = document.getElementById('mobile-features');
+            const width = window.innerWidth;
+            
+            const features = [];
+            
+            // Check if mobile view would be active
+            if (width <= 480) {
+                features.push('✅ Mobile toggle should be visible');
+                features.push('✅ Card view should be available');
+                features.push('✅ Touch targets should be 44px minimum');
+            } else {
+                features.push('ℹ️ Desktop view - mobile features hidden');
+            }
+            
+            // Check viewport meta tag
+            const viewportMeta = document.querySelector('meta[name="viewport"]');
+            if (viewportMeta && viewportMeta.content.includes('width=device-width')) {
+                features.push('✅ Viewport meta tag properly set');
+            } else {
+                features.push('❌ Viewport meta tag missing or incorrect');
+            }
+            
+            // Check for CSS custom properties support
+            if (window.CSS && CSS.supports('color', 'var(--test)')) {
+                features.push('✅ CSS custom properties supported');
+            } else {
+                features.push('❌ CSS custom properties not supported');
+            }
+            
+            mobileFeatures.innerHTML = features.join('<br>');
+            mobileFeatures.className = 'test-result pass';
+        }
+
+        // Run tests on load and resize
+        window.addEventListener('load', () => {
+            updateViewportSize();
+            testTouch();
+            testMobileFeatures();
+        });
+
+        window.addEventListener('resize', updateViewportSize);
+
+        // Test touch events
+        document.addEventListener('touchstart', () => {
+            console.log('Touch event detected');
+        });
+    </script>
+</body>
+</html>

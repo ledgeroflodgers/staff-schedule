@@ -1,0 +1,600 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.5;
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #64748b;
+  --accent: #0b7285;
+  --accent-strong: #095c6b;
+  --border: #dbe3ec;
+  --locked-bg: #eef2f7;
+  --locked-text: #7a8798;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+input, select, textarea {
+  -webkit-user-select: auto;
+  -moz-user-select: auto;
+  -ms-user-select: auto;
+  user-select: auto;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 65%);
+  color: var(--text);
+}
+
+.app-shell {
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+}
+
+.app-header--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.app-header--row .subtitle {
+  margin-bottom: 0;
+}
+
+.app-header--row .btn-secondary {
+  margin-top: 0;
+}
+
+.subtitle {
+  margin: 0.35rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  margin-bottom: 1rem;
+}
+
+.login-card {
+  margin-top: 1rem;
+}
+
+.api-url {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+input:focus {
+  outline: 2px solid rgba(11, 114, 133, 0.25);
+  border-color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+.schedule-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.inline-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+select {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+  background: #fff;
+}
+
+button {
+  margin-top: 0.5rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+button:hover {
+  background: var(--accent-strong);
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #1f2937;
+}
+
+.btn-secondary:hover {
+  background: #cfd8e3;
+}
+
+.status {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+.status.error {
+  color: #b91c1c;
+}
+
+.status.success {
+  color: #059669;
+}
+
+pre {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  overflow-x: auto;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.55rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+td input {
+  min-width: 72px;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.locked-row th,
+.locked-row td,
+.locked-cell {
+  background: var(--locked-bg);
+  color: var(--locked-text);
+}
+
+.locked-cell input {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.hidden {
+  display: none;
+}
+
+.view {
+  width: 100%;
+}
+
+/* Mobile schedule toggle */
+.mobile-schedule-toggle {
+  display: none;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  padding: 0.75rem 1rem;
+  margin: 0;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  min-height: auto;
+}
+
+.toggle-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  background: none;
+}
+
+.toggle-btn:hover {
+  background: var(--locked-bg);
+}
+
+/* Mobile card view for schedules */
+.schedule-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.schedule-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.schedule-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.schedule-card-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.schedule-card-hours {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.schedule-hour-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.schedule-hour-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+.schedule-hour-input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--panel);
+}
+
+.schedule-hour-input:focus {
+  outline: 2px solid rgba(11, 114, 133, 0.25);
+  border-color: var(--accent);
+}
+
+.schedule-hour-input:disabled {
+  background: var(--locked-bg);
+  color: var(--locked-text);
+}
+
+.schedule-card.locked .schedule-card-header {
+  opacity: 0.7;
+}
+
+.schedule-card.locked .schedule-hour-input {
+  background: var(--locked-bg);
+  color: var(--locked-text);
+}
+
+/* Form row improvements for mobile */
+.form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 480px) {
+  .app-shell {
+    padding: 0.75rem;
+  }
+
+  .card {
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  input, select, button {
+    padding: 0.75rem;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  button {
+    margin-top: 0.75rem;
+    min-height: 44px; /* Touch target size */
+  }
+
+  .form-actions {
+    margin-top: 0.5rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-header button {
+    margin-top: 0;
+    align-self: stretch;
+  }
+
+  .schedule-controls {
+    gap: 0.75rem;
+  }
+
+  .inline-form {
+    gap: 0.75rem;
+  }
+
+  .table-wrap {
+    margin: 0 -0.75rem;
+    padding: 0 0.75rem;
+  }
+
+  table {
+    font-size: 0.85rem;
+    min-width: 500px;
+  }
+
+  th, td {
+    padding: 0.4rem;
+  }
+
+  td input {
+    min-width: 60px;
+    font-size: 14px;
+  }
+
+  .badge {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.3rem;
+  }
+
+  .mobile-schedule-toggle {
+    display: flex;
+  }
+
+  .schedule-cards {
+    display: flex;
+  }
+
+  .schedule-card-hours {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+  .app-shell {
+    padding: 1rem;
+  }
+
+  input, select, button {
+    padding: 0.7rem;
+    font-size: 15px;
+  }
+
+  button {
+    min-height: 42px;
+  }
+
+  .section-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .schedule-controls {
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+  }
+
+  .inline-form {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .inline-form button {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    padding: 2rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 160px 1fr;
+    align-items: center;
+  }
+
+  .form-actions {
+    grid-column: 2;
+  }
+
+  .schedule-controls {
+    grid-template-columns: auto 200px auto auto;
+  }
+
+  .inline-form {
+    grid-template-columns: 1fr 1fr 160px auto;
+  }
+}
+
+/* Touch-friendly improvements for all mobile devices */
+@media (hover: none) and (pointer: coarse) {
+  button:hover {
+    background: var(--accent);
+    transform: none;
+  }
+
+  .btn-secondary:hover {
+    background: #e2e8f0;
+  }
+
+  button:active {
+    transform: scale(0.95);
+  }
+
+  input:focus, select:focus {
+    outline-offset: 2px;
+  }
+
+  /* Improve touch feedback */
+  .schedule-card:active {
+    transform: scale(0.98);
+  }
+
+  .toggle-btn:active {
+    background: var(--locked-bg);
+  }
+}
+
+/* Dark mode support for mobile */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #0891b2;
+    --accent-strong: #0e7490;
+    --border: #334155;
+    --locked-bg: #1e293b;
+    --locked-text: #94a3b8;
+  }
+
+  body {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 65%);
+  }
+
+  input, select {
+    background: var(--panel);
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  pre {
+    background: var(--panel);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .locked-cell input {
+    background: var(--locked-bg);
+    color: var(--locked-text);
+  }
+}

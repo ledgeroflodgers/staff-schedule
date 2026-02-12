@@ -1,0 +1,49 @@
+version = 0.1
+
+[dev]
+[dev.global_parameters]
+stack_name = "staff-schedule-dev"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+
+[dev.build.parameters]
+cached = true
+parallel = true
+
+[dev.deploy.parameters]
+confirm_changeset = false
+resolve_s3 = true
+s3_prefix = "staff-schedule-dev"
+parameter_overrides = "StageName=dev"
+
+[staging]
+[staging.global_parameters]
+stack_name = "staff-schedule-staging"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+
+[staging.build.parameters]
+cached = true
+parallel = true
+
+[staging.deploy.parameters]
+confirm_changeset = true
+resolve_s3 = true
+s3_prefix = "staff-schedule-staging"
+parameter_overrides = "StageName=staging"
+
+[prod]
+[prod.global_parameters]
+stack_name = "staff-schedule-prod"
+region = "us-east-1"
+capabilities = "CAPABILITY_IAM"
+
+[prod.build.parameters]
+cached = true
+parallel = true
+
+[prod.deploy.parameters]
+confirm_changeset = true
+resolve_s3 = true
+s3_prefix = "staff-schedule-prod"
+parameter_overrides = "StageName=prod"

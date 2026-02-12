@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Staff Schedule</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <!-- Login view: shown only when not authenticated -->
+      <div id="login-view" class="view">
+        <header class="app-header login-header">
+          <h1>Staff Schedule</h1>
+          <p class="subtitle">Sign in to manage your schedule</p>
+        </header>
+        <section class="card login-card">
+          <h2>Sign in</h2>
+          <p id="api-url" class="api-url"></p>
+          <form id="login-form" class="form-grid" autocomplete="on">
+            <label for="company-input">Company</label>
+            <input id="company-input" name="company" autocomplete="organization" required />
+
+            <label for="username-input">Username</label>
+            <input id="username-input" name="username" autocomplete="username" required />
+
+            <label for="password-input">Password</label>
+            <input
+              id="password-input"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+
+            <div class="form-actions">
+              <button id="login-btn" type="submit">Sign in</button>
+            </div>
+          </form>
+          <p id="auth-status" class="status" aria-live="polite">Not signed in.</p>
+        </section>
+      </div>
+
+      <!-- App view: shown only after successful login -->
+      <div id="app-view" class="view hidden" aria-hidden="true">
+        <header class="app-header app-header--row">
+          <div>
+            <h1>Staff Schedule</h1>
+            <p class="subtitle" id="app-user-info">Company schedule and admin management</p>
+          </div>
+          <button id="logout-btn" type="button" class="btn-secondary">Sign out</button>
+        </header>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>Schedule</h2>
+            <button id="schedule-refresh-btn" type="button">Refresh</button>
+          </div>
+          <div class="schedule-controls">
+            <label for="week-start-input">Week start</label>
+            <input id="week-start-input" type="date" />
+            <button id="load-schedule-btn" type="button" class="btn-secondary">Load week</button>
+            <button id="save-schedule-btn" type="button">Save my changes</button>
+          </div>
+          <p id="schedule-lock-hint" class="status">
+            Sign in to load schedule data.
+          </p>
+          <div class="table-wrap">
+            <div class="mobile-schedule-toggle" id="mobile-schedule-toggle">
+              <button type="button" class="toggle-btn active" data-view="table">Table View</button>
+              <button type="button" class="toggle-btn" data-view="cards">Card View</button>
+            </div>
+            <table id="schedule-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Mon</th>
+                  <th>Tue</th>
+                  <th>Wed</th>
+                  <th>Thu</th>
+                  <th>Fri</th>
+                  <th>Sat</th>
+                  <th>Sun</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-table-body">
+                <tr>
+                  <td colspan="8">No schedule loaded.</td>
+                </tr>
+              </tbody>
+            </table>
+            <div id="schedule-cards" class="schedule-cards hidden">
+              <div class="card-placeholder">No schedule loaded.</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin-card" class="card hidden" aria-hidden="true">
+          <div class="section-header">
+            <h2>Admin: User Management</h2>
+            <button id="users-refresh-btn" type="button">Refresh users</button>
+          </div>
+          <p id="admin-status" class="status">
+            Admin access required.
+          </p>
+          <form id="create-user-form" class="inline-form">
+            <div class="form-row">
+              <input
+                id="new-user-username"
+                name="username"
+                placeholder="Username"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <input
+                id="new-user-password"
+                name="password"
+                type="password"
+                placeholder="Temporary password"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <select id="new-user-role" name="role">
+                <option value="user">user</option>
+                <option value="admin">admin</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <button type="submit">Add user</button>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table id="users-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Role</th>
+                  <th>Update</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body">
+                <tr>
+                  <td colspan="3">No users loaded.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Activity</h2>
+          <pre id="activity-output" aria-live="polite">No actions yet.</pre>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

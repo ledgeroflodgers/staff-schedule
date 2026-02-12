@@ -1,0 +1,72 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: staff-schedule Wave 1 baseline (API Gateway + Lambda + S3)
+
+Globals:
+  Function:
+    Runtime: java17
+    MemorySize: 512
+    Timeout: 15
+    Tracing: Active
+    Environment:
+      Variables:
+        S3_BUCKET_NAME: !Ref StaffScheduleBucket
+        QUARKUS_PROFILE: aws
+
+Parameters:
+  StageName:
+    Type: String
+    Default: dev
+    Description: API Gateway stage name
+
+Resources:
+  StaffScheduleApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: !Ref StageName
+      Cors:
+        AllowOrigin: "'*'"
+        AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+        AllowHeaders: "'*'"
+
+  StaffScheduleFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub staff-schedule-${StageName}
+      CodeUri: ../backend
+      Handler: io.quarkus.amazon.lambda.runtime.QuarkusStreamHandler::handleRequest
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref StaffScheduleBucket
+      Events:
+        HealthRoute:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StaffScheduleApi
+            Path: /health
+            Method: get
+        ProxyRoute:
+          Type: Api
+          Properties:
+            RestApiId: !Ref StaffScheduleApi
+            Path: /{proxy+}
+            Method: any
+
+  StaffScheduleBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+Outputs:
+  ApiBaseUrl:
+    Description: Base invoke URL for API Gateway stage
+    Value: !Sub "https://${StaffScheduleApi}.execute-api.${AWS::Region}.amazonaws.com/${StageName}"
+  StaffScheduleBucketName:
+    Description: S3 bucket for schedule persistence
+    Value: !Ref StaffScheduleBucket
